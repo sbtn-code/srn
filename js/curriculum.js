@@ -111,7 +111,7 @@
   // Notas de prueba del ciclo VI, fijadas para que no cambien al recargar.
   const demoGradesVI = {
     'c6-m1': [8.2,7.8,8.7,7.9,8.5],
-    'c6-m2': [6.2,6.1,6.0,6.0,5.0],
+    'c6-m2': [6.2,6.1,6.0,6.0,null],
     'c6-m3': [8.6,7.7,8.3,7.5,8.0],
     'c6-m4': [7.6,8.7,8.1,7.8,8.4]
   };
