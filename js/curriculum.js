@@ -109,10 +109,17 @@
     }
   });
   // Notas de prueba del ciclo VI, fijadas para que no cambien al recargar.
-  const demoGradesVI = [[8.2,7.4,8.7,7.9,8.5],[7.3,8.1,7.8,8.6,7.5],[8.9,7.7,8.3,7.2,8],[7.6,8.8,8.1,7.4,8.7],[8.4,7.1,7.9,8.5,7.8]];
-  cycles.find(cycle => cycle.id === '6').subjects.forEach((subject, subjectIndex) => {
+  const demoGradesVI = {
+    'c6-m1': [8.2,7.8,8.7,7.9,8.5],
+    'c6-m2': [6.2,6.1,6.0,6.0,5.0],
+    'c6-m3': [8.6,7.7,8.3,7.5,8.0],
+    'c6-m4': [7.6,8.7,8.1,7.8,8.4]
+  };
+  const currentCycle = cycles.find(cycle => cycle.id === '6');
+  currentCycle.subjects = currentCycle.subjects.filter(subject => subject.id !== 'c6-m5');
+  currentCycle.subjects.forEach(subject => {
     subject.evaluations.forEach((evaluation, evaluationIndex) => {
-      evaluation.grade = evaluationIndex === 0 ? [7.1,8.2,7.2,8.3,7.3][subjectIndex] : evaluationIndex === 1 ? demoGradesVI[subjectIndex][evaluationIndex] : null;
+      evaluation.grade = demoGradesVI[subject.id][evaluationIndex];
     });
   });
   // Calendario de ejemplo del ciclo VI basado en las fechas de referencia.
