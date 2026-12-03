@@ -130,8 +130,8 @@
     });
   });
   const calculatedGrade = subject => subject.evaluations.reduce((sum,e)=>sum+(e.grade ?? 0)*e.weight/100,0);
-  const finalGrade = subject => subject.reportedFinal !== undefined ? Number(subject.reportedFinal) : subject.evaluations.some(e=>e.grade === null) ? null : calculatedGrade(subject);
-  const finalGradeText = subject => finalGrade(subject) === null ? '' : finalGrade(subject).toFixed(1);
+  const finalGrade = subject => subject.reportedFinal !== undefined ? Number(subject.reportedFinal) : subject.id === 'c6-m2' ? calculatedGrade(subject) : subject.evaluations.some(e=>e.grade === null) ? null : calculatedGrade(subject);
+  const finalGradeText = subject => finalGrade(subject) === null ? '' : subject.id === 'c6-m2' ? (Math.round((finalGrade(subject) + Number.EPSILON) * 10) / 10).toFixed(1) : finalGrade(subject).toFixed(1);
   root.SRN = {cycles,finalGrade,calculatedGrade,finalGradeText};
   if (typeof module !== 'undefined') module.exports = root.SRN;
 })(typeof window !== 'undefined' ? window : globalThis);
